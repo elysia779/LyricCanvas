@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LyricCanvas · 未读</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<link rel="stylesheet" href="board.css">
+<header>
+ <div class="brand"><b></b>LyricCanvas<small>0.4</small></div><button id="project">未读 <i data-i="down"></i></button>
+ <span id="saved" title="已保存到本地工程"><i data-i="check"></i></span><em></em>
+ <button id="undo" title="撤销当前镜头"><i data-i="undo"></i></button><button id="redo" title="重做"><i data-i="redo"></i></button>
+ <span class="grow"></span><span class="quality">1920 × 1080　30 fps</span>
+ <button id="settings" title="导出设置"><i data-i="gear"></i></button>
+ <button id="export" class="primary"><i data-i="upload"></i>导出</button>
+</header>
+<main>
+<aside id="side">
+ <nav id="lefttabs"><button class="active">分镜</button><button>素材</button><button>工程</button><span class="grow"></span><button title="导入素材" id="add">＋</button></nav>
+ <div id="list"></div>
+ <div id="assets" class="section" hidden>
+  <h3>本地素材</h3><p id="mediaInfo"></p>
+  <button data-file="image">替换当前镜头插画</button><button data-file="audio">导入音乐</button><button data-file="lrc">导入 LRC 歌词</button>
+  <p>换歌后保留分镜比例并清除旧歌词。导入 LRC 后可用「节奏分镜」重新编排。</p>
+  <button id="unlock">解锁全部分镜</button>
+ </div>
+ <div id="info" class="section" hidden><h3>未读</h3><p id="stats"></p><select id="snapshots" aria-label="选择工程快照" hidden></select><button id="restore" disabled>暂无快照</button><button id="saveJSON">下载分镜 JSON</button><p>自动保存到 .lyriccanvas。每镜保留最近 20 次修改。</p></div>
+</aside>
+<section id="center">
+ <nav id="middle"><button id="preview" class="active">预览</button><button id="code"><i data-i="code"></i>代码</button><span class="grow"></span><button id="fit">适应 <i data-i="down"></i></button><button id="full" title="全屏预览"><i data-i="full"></i></button></nav>
+ <div id="stage"><canvas id="screen" width="1280" height="720"></canvas></div>
+ <div id="editor" hidden><div class="editrow"><strong id="file"></strong><span class="grow"></span><button id="try">试播</button><button id="commit" class="primary">保存代码</button></div>
+ <textarea id="source" spellcheck="false" aria-label="镜头 JavaScript"></textarea><div class="hint">Canvas 2D · g / W / H / u / t / beat / energy / lyric / text / local / dur<br>修改前可试播。仅运行可信代码。</div></div>
+ <div id="transport"><div><strong id="time"></strong> <span id="duration"></span></div><div><button id="prev" title="上一镜"><i data-i="prev"></i></button><button id="play" title="播放 / 暂停"><i data-i="play"></i></button><button id="next" title="下一镜"><i data-i="next"></i></button><button id="loop" title="循环当前镜头"><i data-i="loop"></i></button></div>
+ <div><button id="mute" title="静音或导入音频"><i data-i="sound"></i></button><input type="range" id="volume" min="0" max="100" value="75" aria-label="音量"></div></div>
+</section>
+<aside id="director">
+ <nav><button id="direct" title="打开 AI 全片导演"><strong><span class="star">✦</span> 全片导演</strong></button><span class="grow"></span><button id="queue" title="跳到下一条待办或候选"></button><button id="history" title="版本历史"><i data-i="history"></i>历史</button></nav>
+ <div id="chat">
+  <select id="target" aria-label="目标镜头"></select>
+  <div id="note"></div>
+  <div id="response"><i class="star">✦</i><span id="status"></span></div>
+  <div id="variants"><div class="pair"><button id="A"><canvas width="320" height="180"></canvas>A　原版</button><button id="B"><canvas width="320" height="180"></canvas>B　新版</button></div>
+  <div class="actions"><button id="compare"><i data-i="loop"></i>同步对比</button><button id="reject">保留原版</button><button id="accept" class="primary">采用新版</button></div></div>
+  <div id="versions" hidden></div>
+ </div>
+ <form id="request"><textarea id="prompt" placeholder="描述你想要的修改…" aria-label="修改要求" maxlength="2000"></textarea><button class="primary" title="保存到 Codex 待办"><i data-i="send"></i></button></form>
+</aside>
+</main>
+<section id="timeline">
+ <nav><button id="arrange"><i data-i="wave"></i>节奏分镜<span id="tempo"></span></button><em></em><button id="split" title="在播放头处拆成两镜">拆分</button><button id="trim" title="精确调整与上一镜之间的切点">切点</button><button id="snap" title="吸附切点与节拍"><i data-i="magnet"></i>吸附</button><em></em><button id="minus">−</button><input type="range" id="zoom" min="100" max="400" value="100" aria-label="时间轴缩放"><button id="plus">＋</button><span class="grow"></span><span id="helper"></span></nav>
+ <div id="tracks">
+ <div class="lanes" id="labels"><div></div><div><i data-i="film"></i>镜头</div><div><i data-i="type"></i>歌词<button id="eyeText" title="显示或隐藏文字"><i data-i="eye"></i></button></div><div><i data-i="fx"></i>特效<button id="eyeFx" title="显示或隐藏特效"><i data-i="eye"></i></button></div><div><i data-i="wave"></i>音频<button id="audioPick" title="导入音频">＋</button></div></div>
+ <div id="scroll"><div class="lanes" id="rows"><div id="ruler"></div><div id="film"></div><div id="lyrics"></div><div id="fx"></div><div id="sound"><canvas id="wave" width="2200" height="90"></canvas><span id="noaudio">＋　导入音频　·　当前为静音预览</span></div><div id="head"></div></div></div>
+ </div>
+</section>
+<dialog id="board" aria-label="AI 全片导演">
+ <div class="bTop"><strong><span class="star">✦</span> AI 全片导演</strong><span id="bBadge"></span><span class="grow"></span><span id="bStats"></span><button id="bClose" aria-label="关闭导演模式">×</button></div>
+ <div class="bGrid">
+  <section class="bLeft">
+   <canvas id="bScreen" width="960" height="540"></canvas>
+   <div class="bPlay"><button id="bPlay">▶ 试播</button><div class="bScrub"><canvas id="bLevels" width="900" height="48"></canvas><input id="bTime" type="range" min="0" step=".01" aria-label="导演稿进度"></div><small id="bClock"></small></div>
+   <div id="bDetail"></div>
+  </section>
+  <section class="bRight">
+   <div class="bIntro">
+    <div class="bMode"><button id="bPreset">参数分镜</button><button id="bFree">〈/〉 自由代码</button><span class="grow"></span><label id="autoLabel"><input type="checkbox" checked id="bAuto"> 自动审片</label></div>
+    <div id="bRange" hidden>从第 <select id="bFrom" aria-label="起始镜头"></select> 镜起，最多生成 12 镜</div>
+    <textarea id="bIdea" aria-label="全片创作要求" placeholder="描述整部 MV 的故事、画风和情绪变化…" maxlength="1200"></textarea>
+    <div class="bTools"><button id="bDemo">内置示例</button><button id="bCopy">复制对话指令</button><span class="grow"></span><button class="primary" id="bGenerate">✦ Codex 生成</button></div>
+   </div>
+   <div id="bConcept"></div>
+   <div id="bProof" hidden><button id="bFirst">初稿</button><button id="bFinal">当前稿</button><span class="grow"></span><button id="bReview">看帧修订</button></div>
+   <div id="bList"></div>
+  </section>
+ </div>
+ <div class="bBottom"><span id="bMessage" role="status"></span><span class="grow"></span><button id="bSave">保存导演稿</button><button id="bStage">转为 A/B 候选</button><button class="primary" id="bTake">采用所选</button></div>
+</dialog>
+<dialog id="dialog"><form method="dialog"><button class="close">×</button></form><div id="modal"></div></dialog>
+<input id="choose" type="file" hidden><audio id="audio"></audio><output hidden id="toast"></output>
+<script type="module" src="app.mjs"></script></body></html>

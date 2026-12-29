@@ -1,0 +1,1 @@
+{"name":"lyriccanvas-local","interface":{"displayName":"LyricCanvas"},"plugins":[{"name":"lyriccanvas","source":{"source":"local","path":"./lyriccanvas"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}

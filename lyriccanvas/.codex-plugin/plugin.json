@@ -1,0 +1,21 @@
+{
+  "name": "lyriccanvas",
+  "version": "0.4.0",
+  "description": "在 Codex 中打开本地 MV 工作台，按镜头编写 JavaScript 动画并对比提案。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LyricCanvas",
+    "shortDescription": "自由代码导演、实帧审片、逐镜修订与 MP4 导出",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "brandColor": "#FF605C",
+    "defaultPrompt": [
+      "打开 LyricCanvas 工作台",
+      "读取 LyricCanvas 待办，给选中的镜头写一个新版",
+      "用 LyricCanvas 打开自由代码导演，逐镜编写动画并检查实际渲染帧"
+    ]
+  }
+}

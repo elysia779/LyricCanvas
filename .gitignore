@@ -1,0 +1,11 @@
+.lyriccanvas/
+node_modules/
+.tmp/
+*.log
+*.dat
+*.mp4
+
+outputs/
+docs/superpowers/
+.env
+.env.*
