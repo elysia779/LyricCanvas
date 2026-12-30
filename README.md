@@ -1,6 +1,8 @@
-# LyricCanvas 0.4
+# LyricCanvas 0.4.0
 
 **用 Codex 写镜头，用画面选版本。** 在 Codex 对话中说清想改哪里，在旁边的深色工作台试看、手改和导出。
+
+[下载 v0.4.0](https://github.com/elysia779/LyricCanvas/releases/tag/v0.4.0) · [启动指南](#启动) · [MIT 许可证](LICENSE)
 
 ![自由代码导演实机截图](docs/free.png)
 
